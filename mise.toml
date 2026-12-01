@@ -1,6 +1,20 @@
+[settings]
+# Record exact versions and checksums in mise.lock; CI installs with --locked.
+lockfile = true
+# Lock only where tools are installed: CI (linux-x64) and local development
+# (macos-arm64).
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
 [tools]
-# Local development only; Workers Builds uses its own Node.js (24 by default).
-node = "24"
+# Local development and CI; Workers Builds uses its own Node.js (24 by default).
+node = "24.22.3"
 # The package manager. Keep it the same as packageManager in package.json;
 # Renovate bumps both, and Workers Builds runs the packageManager version.
 pnpm = "12.24.0"
+# hk and the linters its steps run.
+hk = "2.15.0"
+pkl = "0.33.1"
+jactionlint = "2.7.0"
+pinact = "5.0.2"
+gitleaks = "8.30.1"
+typos = "1.52.2"
