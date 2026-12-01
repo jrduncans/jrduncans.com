@@ -11,15 +11,21 @@ public/favicon.*    site icon: favicon.svg is the source; favicon.ico (16-48 px)
 public/apple-touch-icon*.png   180 px icon iOS requests from the site root
 wrangler.jsonc      Worker name, assets directory, and custom domain
 pnpm-workspace.yaml pnpm's supply-chain settings (release age, trust, install scripts)
+hk.pkl              checks for the pre-commit hook and CI
 ```
 
 ## Develop
 
 ```sh
-mise install       # Node.js and pnpm
+mise install       # Node.js, pnpm, hk and the linters, at the versions in mise.lock
 pnpm install
+hk install         # pre-commit hook: file hygiene, secrets, spelling, workflows
 pnpm run dev       # http://localhost:8787
 ```
+
+`hk check --all` runs the checks in `hk.pkl`. CI (`.github/workflows/ci.yml`)
+runs them and `wrangler deploy --dry-run` on pull requests and pushes to
+`main`.
 
 ## Deploy
 
