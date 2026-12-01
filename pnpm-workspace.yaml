@@ -1,0 +1,19 @@
+# pnpm settings (pnpm reads only auth and registry settings from .npmrc).
+
+# Resolve only versions published at least 3 days ago, matching Renovate's
+# minimumReleaseAge. Setting it makes it strict: an install fails instead of
+# falling back to an older version. In minutes. An urgent security fix younger
+# than this can be let through with minimumReleaseAgeExclude.
+minimumReleaseAge: 4320
+
+# Fail when a release has weaker publishing evidence (trusted publisher,
+# provenance) than earlier releases of the same package, as a release made
+# with a stolen token usually would.
+trustPolicy: no-downgrade
+
+# pnpm runs no dependency's install scripts unless allowed here, and fails the
+# install when one is neither allowed nor denied. Both set up the platform
+# binaries wrangler runs: esbuild for bundling, workerd for `wrangler dev`.
+allowBuilds:
+  esbuild: true
+  workerd: true
