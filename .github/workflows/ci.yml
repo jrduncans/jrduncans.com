@@ -26,14 +26,18 @@ jobs:
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           version: 2026.12.0
+      # mise.lock must cover every tool and platform in mise.toml.
+      - run: mise lock --check
       - run: pnpm install --frozen-lockfile
       - run: hk validate
       # Every hk.pkl check, the same ones the local pre-commit hook runs, since
       # the hooks are installed per machine and may be missing.
       - run: hk check --all --no-fail-fast --github-annotations
         env:
-          # pinact looks up each action's commit hash through the GitHub API;
-          # without a token it shares the runner IP's 60-requests-per-hour limit.
+          # Turns on jactionlint's online checks (version comments that don't match
+          # their commit, impostor commits, actions with known vulnerabilities),
+          # which query the GitHub API with this token.
+          JACTIONLINT_ONLINE: "1"
           GITHUB_TOKEN: ${{ github.token }}
       # Reads wrangler.jsonc and the assets the way a deploy would, without
       # credentials or uploading anything.
