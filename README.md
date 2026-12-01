@@ -10,20 +10,23 @@ public/_headers     security headers applied to every response
 public/favicon.*    site icon: favicon.svg is the source; favicon.ico (16-48 px)
 public/apple-touch-icon*.png   180 px icon iOS requests from the site root
 wrangler.jsonc      Worker name, assets directory, and custom domain
+pnpm-workspace.yaml pnpm's supply-chain settings (release age, trust, install scripts)
 ```
 
 ## Develop
 
 ```sh
-npm install
-npm run dev        # http://localhost:8787
+mise install       # Node.js and pnpm
+pnpm install
+pnpm run dev       # http://localhost:8787
 ```
 
 ## Deploy
 
 Pushing to `main` deploys through Workers Builds (Cloudflare's GitHub
-integration); no Cloudflare API token is stored in GitHub. `npm run deploy`
-deploys from your machine after `npx wrangler login`.
+integration); no Cloudflare API token is stored in GitHub. `pnpm run deploy`
+deploys from your machine after `pnpm exec wrangler login`. Workers Builds
+installs with the pnpm version in `packageManager` (`package.json`).
 
 The `www.jrduncans.com` → `jrduncans.com` redirect (308, query string kept)
 is a Cloudflare Redirect Rule on the zone, not part of this repo.

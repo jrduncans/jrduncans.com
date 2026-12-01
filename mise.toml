@@ -1,0 +1,6 @@
+[tools]
+# Local development only; Workers Builds uses its own Node.js (24 by default).
+node = "24"
+# The package manager. Keep it the same as packageManager in package.json;
+# Renovate bumps both, and Workers Builds runs the packageManager version.
+pnpm = "12.24.0"
