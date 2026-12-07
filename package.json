@@ -1,12 +1,12 @@
 {
 	"name": "jrduncans-com",
 	"private": true,
-	"packageManager": "pnpm@12.24.0",
+	"packageManager": "pnpm@12.26.0",
 	"scripts": {
 		"dev": "wrangler dev",
 		"deploy": "wrangler deploy"
 	},
 	"devDependencies": {
-		"wrangler": "4.169.0"
+		"wrangler": "4.171.0"
 	}
 }
