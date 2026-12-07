@@ -7,7 +7,7 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tools]
 # Local development and CI; Workers Builds uses its own Node.js (24 by default).
-node = "24.23.0"
+node = "26.14.0"
 # The package manager. Keep it the same as packageManager in package.json;
 # Renovate bumps both, and Workers Builds runs the packageManager version.
 pnpm = "12.26.0"
