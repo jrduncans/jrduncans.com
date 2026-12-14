@@ -7,14 +7,14 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tools]
 # Local development and CI; Workers Builds uses its own Node.js (24 by default).
-node = "26.14.0"
+node = "26.15.0"
 # The package manager. Keep it the same as packageManager in package.json;
 # Renovate bumps both, and Workers Builds runs the packageManager version.
-pnpm = "12.26.0"
+pnpm = "12.29.0"
 # hk and the linters its steps run.
-hk = "2.15.0"
+hk = "2.16.0"
 pkl = "0.33.1"
-jactionlint = "2.7.0"
+jactionlint = "2.7.1"
 # jactionlint runs it on workflow `run:` scripts.
 shellcheck = "0.12.0"
 gitleaks = "8.30.1"
