@@ -12,10 +12,10 @@ node = "26.15.0"
 # Renovate bumps both, and Workers Builds runs the packageManager version.
 pnpm = "12.29.0"
 # hk and the linters its steps run.
-hk = "2.16.0"
+hk = "2.18.0"
 pkl = "0.33.1"
-jactionlint = "2.7.1"
-# jactionlint runs it on workflow `run:` scripts.
+arbitre = "3.0.0"
+# arbitre runs it on workflow `run:` scripts.
 shellcheck = "0.12.0"
 gitleaks = "8.30.1"
 typos = "1.53.0"

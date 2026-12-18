@@ -19,7 +19,7 @@ hk.pkl              checks for the pre-commit hook and CI
 ```sh
 mise install       # Node.js, pnpm, hk and the linters, at the versions in mise.lock
 pnpm install
-hk install         # pre-commit hook: file hygiene, secrets, spelling, workflows
+hk install         # pre-commit hook: file hygiene, secrets, spelling, workflows; pre-push hook: secrets
 pnpm run dev       # http://localhost:8787
 ```
 
